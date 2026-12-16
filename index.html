@@ -4,8 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>DEADPOOL TERMINAL</title>
+<title>DEADPOOL | CHAOS TERMINAL</title>
 
 <style>
 * {
@@ -15,114 +14,252 @@
 body {
   margin: 0;
   min-height: 100vh;
-  background: #080808;
+  padding: 20px 12px;
+  background: #050505;
   color: white;
-  font-family: Arial, sans-serif;
+  font-family: monospace;
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 18px;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    transparent 0px,
+    transparent 3px,
+    #ff000009 4px
+  );
 }
 
 .terminal {
   width: 100%;
   max-width: 520px;
-  background: #151515;
-  border: 1px solid #b51220;
-  border-radius: 14px;
+  background: #111;
+  border: 1px solid #e00020;
+  border-radius: 16px;
   overflow: hidden;
-  box-shadow: 0 0 30px #b5122044;
+  box-shadow: 0 0 35px #d0003044;
+  animation: entrance 1s ease;
 }
 
+@keyframes entrance {
+  from {
+    opacity: 0;
+    transform: translateY(35px) scale(.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* HEADER */
+
 .header {
-  background: #b51220;
-  padding: 22px;
+  background: linear-gradient(
+    135deg,
+    #70000b,
+    #d00020,
+    #85000d
+  );
+  padding: 22px 15px;
   text-align: center;
 }
 
 .header h1 {
+  font-size: 32px;
+  letter-spacing: 6px;
   margin: 0;
-  font-size: 28px;
-  letter-spacing: 4px;
+  text-shadow: 0 0 15px white;
 }
 
 .header p {
   font-size: 11px;
   letter-spacing: 3px;
-  margin-bottom: 0;
+  color: #ffcccc;
 }
 
+/* DEADPOOL MASK */
+
+.mask-area {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 22px 0 10px;
+}
+
+.mask {
+  width: 220px;
+  max-width: 75%;
+  filter: drop-shadow(0 0 15px #ff001f88);
+  animation: maskFloat 3s ease-in-out infinite;
+}
+
+@keyframes maskFloat {
+  0%,100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+/* WINK */
+
+.wink-eye {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: wink 4s infinite;
+}
+
+@keyframes wink {
+  0%, 35%, 44%, 100% {
+    transform: scaleY(1);
+  }
+  39% {
+    transform: scaleY(.04);
+  }
+}
+
+/* OTHER EYE BLINK */
+
+.normal-eye {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: blink 5s infinite;
+}
+
+@keyframes blink {
+  0%, 46%, 50%, 100% {
+    transform: scaleY(1);
+  }
+  48% {
+    transform: scaleY(.08);
+  }
+}
+
+/* STATUS */
+
 .status {
-  padding: 16px;
-  color: #ff5555;
+  padding: 12px 18px;
+  color: #ff5252;
   font-size: 12px;
 }
 
+.dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: red;
+  border-radius: 50%;
+  box-shadow: 0 0 10px red;
+  animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: .2;
+  }
+}
+
+/* CHAT SCREEN */
+
 .screen {
-  min-height: 250px;
-  max-height: 330px;
+  min-height: 220px;
+  max-height: 350px;
   overflow-y: auto;
-  padding: 18px;
-  font-family: monospace;
-  line-height: 1.7;
+  padding: 16px;
+  line-height: 1.8;
+  border-top: 1px solid #292929;
+  border-bottom: 1px solid #292929;
 }
 
 .line {
-  margin-bottom: 14px;
+  margin-bottom: 12px;
   overflow-wrap: anywhere;
+  animation: textAppear .4s ease;
+}
+
+@keyframes textAppear {
+  from {
+    opacity: 0;
+    transform: translateX(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
 }
 
 .system {
-  color: #ff5050;
+  color: #ff5555;
 }
 
 .user {
   color: #ffffff;
 }
 
+/* INPUT */
+
 .controls {
-  padding: 16px;
-  border-top: 1px solid #333;
+  padding: 17px;
 }
 
 input {
   width: 100%;
-  padding: 14px;
+  padding: 15px;
   background: #080808;
   color: white;
-  border: 1px solid #b51220;
-  border-radius: 7px;
+  border: 1px solid #a80019;
+  border-radius: 8px;
   font-size: 15px;
   outline: none;
 }
 
+input:focus {
+  box-shadow: 0 0 14px #ff002255;
+}
+
 button {
   width: 100%;
-  padding: 14px;
-  margin-top: 10px;
-  background: #b51220;
-  color: white;
+  padding: 15px;
+  margin-top: 11px;
   border: none;
-  border-radius: 7px;
+  border-radius: 8px;
+  background: #bd1025;
+  color: white;
   font-weight: bold;
+  font-size: 14px;
   cursor: pointer;
+  transition: .2s;
 }
 
 button:active {
-  transform: scale(.97);
+  transform: scale(.96);
+  box-shadow: 0 0 20px red;
 }
 
 .random {
   background: #292929;
 }
 
-.footer {
-  padding: 15px;
-  text-align: center;
-  color: #777;
-  font-size: 10px;
-  letter-spacing: 1px;
+.clear {
+  background: #171717;
+  border: 1px solid #555;
 }
+
+.footer {
+  padding: 18px;
+  text-align: center;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #777;
+}
+
 </style>
 </head>
 
@@ -135,9 +272,117 @@ button:active {
     <p>PERSONAL CHAOS TERMINAL</p>
   </div>
 
-  <div class="status">
-    ● SYSTEM ONLINE
+  <!-- FULL DEADPOOL MASK -->
+
+  <div class="mask-area">
+
+    <svg class="mask"
+         viewBox="0 0 240 260"
+         xmlns="http://www.w3.org/2000/svg">
+
+      <defs>
+        <linearGradient id="redMask"
+          x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#ff303b"/>
+          <stop offset="55%" stop-color="#c90020"/>
+          <stop offset="100%" stop-color="#65000d"/>
+        </linearGradient>
+
+        <linearGradient id="blackPatch"
+          x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#292929"/>
+          <stop offset="100%" stop-color="#030303"/>
+        </linearGradient>
+      </defs>
+
+      <!-- FACE SHAPE -->
+
+      <path
+        d="M120 8
+        C55 8 20 48 20 112
+        C20 190 65 244 120 252
+        C175 244 220 190 220 112
+        C220 48 185 8 120 8Z"
+        fill="url(#redMask)"
+        stroke="#55000a"
+        stroke-width="5"/>
+
+      <!-- LEFT BLACK PATCH -->
+
+      <path
+        d="M25 79
+        Q55 40 112 69
+        L108 143
+        Q62 166 31 123Z"
+        fill="url(#blackPatch)"
+        stroke="#111"
+        stroke-width="3"/>
+
+      <!-- RIGHT BLACK PATCH -->
+
+      <path
+        d="M128 69
+        Q185 40 215 79
+        L209 123
+        Q178 166 132 143Z"
+        fill="url(#blackPatch)"
+        stroke="#111"
+        stroke-width="3"/>
+
+      <!-- LEFT EYE -->
+
+      <path
+        class="normal-eye"
+        d="M38 99
+        Q72 70 103 91
+        Q78 122 45 119Z"
+        fill="white"/>
+
+      <!-- RIGHT EYE: WINK -->
+
+      <g class="wink-eye">
+
+        <path
+          d="M137 91
+          Q168 70 202 99
+          L195 119
+          Q162 122 137 91Z"
+          fill="white"/>
+
+      </g>
+
+      <!-- MASK DETAILS -->
+
+      <path
+        d="M120 10 L120 248"
+        stroke="#70000d"
+        stroke-width="2"
+        opacity=".4"/>
+
+      <path
+        d="M30 166 Q120 210 210 166"
+        stroke="#78000c"
+        stroke-width="3"
+        fill="none"
+        opacity=".6"/>
+
+      <path
+        d="M48 210 L65 228
+        M192 210 L175 228"
+        stroke="#68000c"
+        stroke-width="3"
+        fill="none"/>
+
+    </svg>
+
   </div>
+
+  <div class="status">
+    <span class="dot"></span>
+    SYSTEM ONLINE
+  </div>
+
+  <!-- CHAT -->
 
   <div class="screen" id="screen">
 
@@ -146,23 +391,28 @@ button:active {
     </div>
 
     <div class="line system">
-      [SYSTEM] Welcome, stranger.
+      [SYSTEM] Loading maximum chaos...
     </div>
 
     <div class="line system">
-      [DEADPOOL] Oh great. Another human.
-      This should be interesting.
+      [DEADPOOL] Oh hey! You made it.
+    </div>
+
+    <div class="line system">
+      [DEADPOOL] Nice to see you, stranger.
     </div>
 
   </div>
+
+  <!-- CONTROLS -->
 
   <div class="controls">
 
     <input
       id="message"
       type="text"
-      placeholder="Talk to Deadpool..."
       maxlength="200"
+      placeholder="Talk to Deadpool..."
     >
 
     <button onclick="sendMessage()">
@@ -171,6 +421,10 @@ button:active {
 
     <button class="random" onclick="randomLine()">
       GENERATE RANDOM DIALOGUE
+    </button>
+
+    <button class="clear" onclick="clearChat()">
+      CLEAR CHAT
     </button>
 
   </div>
@@ -187,14 +441,23 @@ const screen = document.getElementById("screen");
 const input = document.getElementById("message");
 
 const replies = [
+
   "Maximum effort! Minimum planning!",
   "I had a plan. Then I forgot the plan.",
   "Relax. I am professionally unprofessional.",
   "Did someone order a walking disaster?",
-  "My brain has 47 tabs open. All are confused.",
+  "My brain has 47 tabs open. All confused.",
   "This terminal is powered by pure chaos.",
   "I would explain, but I enjoy the mystery.",
-  "Plot twist: I have absolutely no idea."
+  "Plot twist: I have absolutely no idea.",
+  "I am not weird. I am limited edition.",
+  "Somebody call the plot department!",
+  "You look suspicious. I like that.",
+  "Sarcasm is my cardio.",
+  "Welcome to my extremely questionable office.",
+  "I came. I saw. I made it awkward.",
+  "Trust me. I almost know what I am doing."
+
 ];
 
 function addLine(text, type) {
@@ -202,11 +465,29 @@ function addLine(text, type) {
   const div = document.createElement("div");
 
   div.className = "line " + type;
-  div.textContent = text;
 
   screen.appendChild(div);
 
-  screen.scrollTop = screen.scrollHeight;
+  let i = 0;
+
+  function typeText() {
+
+    if (i < text.length) {
+
+      div.textContent += text.charAt(i);
+
+      i++;
+
+      screen.scrollTop = screen.scrollHeight;
+
+      setTimeout(typeText, 25);
+
+    }
+
+  }
+
+  typeText();
+
 }
 
 function sendMessage() {
@@ -227,7 +508,8 @@ function sendMessage() {
 
     addLine("[DEADPOOL] " + reply, "system");
 
-  }, 400);
+  }, 700);
+
 }
 
 function randomLine() {
@@ -236,7 +518,21 @@ function randomLine() {
     Math.floor(Math.random() * replies.length)
   ];
 
-  addLine("[RANDOM] " + reply, "system");
+  addLine("[DEADPOOL] " + reply, "system");
+
+}
+
+function clearChat() {
+
+  screen.innerHTML = "";
+
+  addLine("[SYSTEM] Chat cleared.", "system");
+
+  addLine(
+    "[DEADPOOL] Wow. Fresh start. How suspicious.",
+    "system"
+  );
+
 }
 
 input.addEventListener("keydown", function(event) {
